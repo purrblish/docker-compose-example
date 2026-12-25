@@ -1,0 +1,26 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_config:/config:rw
+      - caddy_data:/data:rw
+
+  purrblish:
+    image: purrblish/host:develop
+    platform: linux/amd64
+    restart: always
+    environment:
+      - DEPLOY_HOST=deploy.example.com
+      - ROOT_DIR=/app/webroot
+    volumes:
+      - ./webroot:/app/webroot:rw
+
+volumes:
+  caddy_config:
+  caddy_data:
